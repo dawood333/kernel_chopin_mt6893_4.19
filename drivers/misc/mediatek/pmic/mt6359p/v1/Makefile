@@ -13,6 +13,9 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/subpmic
 ifeq ($(CONFIG_AGATE_CHARGER),y)
 ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/battery_agate
 ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/charger_agate
+else ifeq ($(CONFIG_ARES_CHARGER),y)
+ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/battery_ares
+ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/charger_ares
 else
 ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/battery
 ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/charger

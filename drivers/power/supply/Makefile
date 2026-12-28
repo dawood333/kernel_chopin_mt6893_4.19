@@ -145,6 +145,8 @@ ifeq ($(CONFIG_AGATE_CHARGER),y)
 	obj-y += ti_agate/
 else ifeq ($(CONFIG_CHOPIN_CHARGER),y)
 	obj-y += ti_chopin/
+else ifeq ($(CONFIG_ARES_CHARGER),y)
+	obj-y += ti_ares/
 endif
 endif
 

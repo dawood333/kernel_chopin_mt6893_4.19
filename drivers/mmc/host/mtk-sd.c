@@ -3025,7 +3025,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 		dev_info(&pdev->dev, "no eMMC boot\n");
 		return -ENODEV;
 	}
-#ifdef _XIAOMI_CHOPIN_
+#if defined(_XIAOMI_CHOPIN_) || defined(_XIAOMI_ARES_)
 	/*
 	 * Chopin is UFS-only and has no SD slot. Stock DTBO still
 	 * enables mmc1; leave it unbound so mmc_rescan cannot sit

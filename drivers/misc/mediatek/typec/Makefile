@@ -6,6 +6,8 @@ ifeq ($(CONFIG_AGATE_CHARGER),y)
 obj-$(CONFIG_TCPC_CLASS) += tcpc_agate/
 else ifeq ($(CONFIG_CHOPIN_CHARGER),y)
 obj-$(CONFIG_TCPC_CLASS) += tcpc_chopin/
+else ifeq ($(CONFIG_ARES_CHARGER),y)
+obj-$(CONFIG_TCPC_CLASS) += tcpc_ares/
 else
 obj-$(CONFIG_TCPC_CLASS) += tcpc/
 endif

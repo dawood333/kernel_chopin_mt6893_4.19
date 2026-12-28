@@ -1,0 +1,48 @@
+name: ares build
+on:
+  push:
+    branches: [ares]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - name: deps
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq clang-18 lld-18 llvm-18 gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi bc bison flex libssl-dev libelf-dev ccache >/dev/null
+    - uses: actions/cache@v4
+      with:
+        path: ~/.ccache
+        key: ccache-ares-${{ github.sha }}
+        restore-keys: ccache-ares-
+    - name: compile
+      run: |
+        export PATH="/usr/lib/llvm-18/bin:$PATH" CCACHE_DIR=~/.ccache
+        M="make -j$(nproc) LLVM=-18 LLVM_IAS=1 O=out ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- HOSTLDFLAGS=-no-pie CONFIG_NO_ERROR_ON_MISMATCH=y"
+        $M ares_defconfig
+        scripts/kconfig/merge_config.sh -m -O out out/.config arch/arm64/configs/droidspaces.config
+        $M olddefconfig
+        # report every Droidspaces option that Kconfig dropped
+        grep -E '^(CONFIG_|# CONFIG_)' arch/arm64/configs/droidspaces.config | while IFS= read -r l; do grep -Fxq -- "$l" out/.config || echo "DS-MISSING: $l"; done
+        grep -E 'ARES|AGATE|PANEL_K|IMGSENSOR=|FOCALTECH|MITEE|GAMEKEY|CS35L41' out/.config
+        set -o pipefail
+        $M Image.gz 2>&1 | tee build.log
+    - uses: actions/upload-artifact@v4
+      with:
+        name: ares-kernel
+        path: |
+          out/arch/arm64/boot/Image.gz
+          out/.config
+    - name: publish kernel
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        sha256sum out/arch/arm64/boot/Image.gz
+        gh release view ares-kernel -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ares-kernel -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" -t "ares kernel (not booted yet)" -n "Image.gz only, untested."
+        gh release upload ares-kernel out/arch/arm64/boot/Image.gz -R "$GITHUB_REPOSITORY" --clobber

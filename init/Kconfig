@@ -819,6 +819,12 @@ menuconfig CGROUPS
 
 if CGROUPS
 
+config CGROUP_DROIDSPACES
+	bool "Prefixed aliases for legacy cgroup files"
+	help
+	  Keep both prefixed and unprefixed control file names on cgroup v1
+	  hierarchies mounted with noprefix, for Droidspaces containers.
+
 config PAGE_COUNTER
        bool
 

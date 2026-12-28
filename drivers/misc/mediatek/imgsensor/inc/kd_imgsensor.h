@@ -615,6 +615,14 @@
 #define SENSOR_DRVNAME_IMX355SUNNY_MIPI_RAW      "imx355sunny_mipi_raw"
 
 //K11R
+#define OV64B40SUNNY_SENSOR_ID                   0x6442
+#define OV16A1QOFILM_SENSOR_ID                   0x1641
+#define GC02M1SUNNY_SENSOR_ID                    0x2e0
+#define IMX355SUNNY_SENSOR_ID                    0x355
+#define SENSOR_DRVNAME_OV64B40SUNNY_MIPI_RAW     "ov64b40sunny_mipi_raw"
+#define SENSOR_DRVNAME_OV16A1QOFILM_MIPI_RAW     "ov16a1qofilm_mipi_raw"
+#define SENSOR_DRVNAME_GC02M1SUNNY_MIPI_RAW      "gc02m1sunny_mipi_raw"
+#define SENSOR_DRVNAME_IMX355SUNNY_MIPI_RAW      "imx355sunny_mipi_raw"
 #define AGATES5KHM2_SENSOR_ID                    0x1ad2
 #define SENSOR_DRVNAME_AGATES5KHM2_MIPI_RAW      "agates5khm2_mipi_raw"
 #define AGATEOV64B40_SENSOR_ID                   0x6442

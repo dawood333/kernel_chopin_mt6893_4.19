@@ -1360,7 +1360,7 @@ static struct clkchk_cfg_t cfg = {
 #endif
 	.bug_on_fail = false,
 #endif
-#ifdef _XIAOMI_CHOPIN_
+#if defined(_XIAOMI_CHOPIN_) || defined(_XIAOMI_ARES_)
 	.warn_on_fail = false,
 #else
 	.warn_on_fail = true,

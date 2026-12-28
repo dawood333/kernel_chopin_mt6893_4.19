@@ -198,3 +198,6 @@ ccflags-y += -I$(srctree)/drivers/clk/mediatek/
 ifeq ($(CONFIG_BUILD_XIAOMI_CAMERA_IMAGE_NAMES),"mediatek/chopin")
 ccflags-y += -D_XIAOMI_CHOPIN_
 endif
+ifeq ($(CONFIG_ARES_CHARGER),y)
+ccflags-y += -D_XIAOMI_ARES_
+endif

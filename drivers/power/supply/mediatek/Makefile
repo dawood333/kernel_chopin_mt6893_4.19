@@ -24,6 +24,8 @@ ifeq ($(CONFIG_AGATE_CHARGER),y)
 	obj-y += battery_agate/
 else ifeq ($(CONFIG_CHOPIN_CHARGER),y)
 	obj-y += battery_chopin/
+else ifeq ($(CONFIG_ARES_CHARGER),y)
+	obj-y += battery_ares/
 else
 	obj-y += battery/
 endif
@@ -35,6 +37,8 @@ ifeq ($(CONFIG_AGATE_CHARGER),y)
 	obj-$(CONFIG_MTK_CHARGER) += charger_agate/
 else ifeq ($(CONFIG_CHOPIN_CHARGER),y)
 	obj-$(CONFIG_MTK_CHARGER) += charger_chopin/
+else ifeq ($(CONFIG_ARES_CHARGER),y)
+	obj-$(CONFIG_MTK_CHARGER) += charger_ares/
 else
 	obj-$(CONFIG_MTK_CHARGER) += charger/
 endif

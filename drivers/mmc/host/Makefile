@@ -118,3 +118,6 @@ endif
 
 obj-$(CONFIG_MMC_SDHCI_XENON)	+= sdhci-xenon-driver.o
 sdhci-xenon-driver-y		+= sdhci-xenon.o sdhci-xenon-phy.o
+ifeq ($(CONFIG_ARES_CHARGER),y)
+ccflags-y += -D_XIAOMI_ARES_
+endif

@@ -166,6 +166,11 @@ static int mt6360_is_torch(int level)
 
 static int mt6360_verify_level(int level)
 {
+#ifdef _XIAOMI_ARES_
+	/* the ares flash LED is limited to 500 mA (index 17) */
+	if (level > 17)
+		level = 17;
+#endif
 	if (level < 0)
 		level = 0;
 	else if (level >= MT6360_LEVEL_NUM)

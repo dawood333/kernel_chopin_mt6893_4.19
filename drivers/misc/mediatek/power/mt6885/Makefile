@@ -25,6 +25,9 @@ subdir-ccflags-$(CONFIG_CUSTOM_BATTERY_EXTERNAL_CHANNEL) += -I$(srctree)/drivers
 ifeq ($(CONFIG_AGATE_CHARGER),y)
 ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/battery_agate
 subdir-ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/charger_agate
+else ifeq ($(CONFIG_ARES_CHARGER),y)
+ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/battery_ares
+subdir-ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/charger_ares
 else
 ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/battery
 subdir-ccflags-y += -I$(srctree)/drivers/power/supply/mediatek/charger
